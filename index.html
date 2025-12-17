@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Випускна робота | Родіон</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👨‍💻</text></svg>">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@300;400;600;800&display=swap');
+
+        :root {
+            --bg-color: #0d1117;
+            --card-bg: #161b22;
+            --border-color: #30363d;
+            --text-main: #c9d1d9;
+            --text-header: #f0f6fc;
+            --accent-green: #238636;
+            --accent-green-hover: #2ea043;
+            --accent-blue: #58a6ff;
+            --neon-glow: 0 0 10px rgba(88, 166, 255, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(35, 134, 54, 0.15) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(88, 166, 255, 0.15) 0%, transparent 20%);
+            animation: bgPulse 10s ease-in-out infinite alternate;
+        }
+
+        @keyframes bgPulse {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 10% 10%; }
+        }
+
+        header {
+            background-color: #161b22;
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            background-color: rgba(22, 27, 34, 0.85);
+        }
+
+        .logo {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--text-header);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo svg {
+            fill: var(--text-header);
+            width: 32px;
+            height: 32px;
+        }
+
+        .header-status {
+            font-size: 0.9rem;
+            background: #21262d;
+            padding: 4px 12px;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            color: var(--accent-blue);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 40px;
+        }
+
+        @media (max-width: 850px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .profile-card {
+            position: sticky;
+            top: 100px; 
+            text-align: left;
+        }
+
+        @media (max-width: 850px) {
+            .profile-card {
+                position: static;
+                text-align: center;
+                margin-bottom: 30px;
+            }
+        }
+
+        .avatar-container {
+            position: relative;
+            width: 280px;
+            height: 280px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            padding: 5px;
+            background: linear-gradient(45deg, var(--accent-blue), var(--accent-green));
+            animation: spinBorder 10s linear infinite;
+        }
+
+        .avatar-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid var(--bg-color);
+            background-color: #21262d;
+            position: relative;
+            z-index: 2;
+        }
+
+        @keyframes spinBorder {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+
+        .profile-name {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--text-header);
+            margin-bottom: 5px;
+        }
+
+        .profile-username {
+            font-size: 1.2rem;
+            color: #8b949e;
+            margin-bottom: 20px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .profile-bio {
+            font-size: 1rem;
+            margin-bottom: 20px;
+        }
+
+        .profile-stats {
+            display: flex;
+            gap: 15px;
+            color: #8b949e;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            justify-content: center;
+        }
+        
+        @media (min-width: 851px) {
+             .profile-stats { justify-content: flex-start; }
+        }
+
+        .profile-stats span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-contact {
+            display: block;
+            width: 100%;
+            padding: 8px 16px;
+            background-color: #21262d;
+            color: var(--text-header);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            text-align: center;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .btn-contact:hover {
+            background-color: #30363d;
+            border-color: #8b949e;
+        }
+
+        .content-section h2 {
+            font-size: 1.5rem;
+            color: var(--text-header);
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .readme-box {
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 24px;
+            background-color: var(--bg-color);
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .readme-header {
+            font-size: 0.8rem;
+            color: #8b949e;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 15px;
+        }
+
+        .project-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 16px;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            text-decoration: none;
+            height: 100%;
+        }
+
+        .project-card:hover {
+            border-color: var(--accent-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .card-top {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .repo-icon {
+            fill: #8b949e;
+        }
+
+        .card-title {
+            color: var(--accent-blue);
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .card-desc {
+            color: #8b949e;
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+            flex-grow: 1;
+        }
+
+        .card-meta {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 0.75rem;
+            color: #8b949e;
+        }
+
+        .language-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #f1e05a;
+            display: inline-block;
+        }
+        
+        .language-dot.html { background-color: #e34c26; }
+        .language-dot.css { background-color: #563d7c; }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            border-top: 1px solid var(--border-color);
+            margin-top: 40px;
+            color: #8b949e;
+            font-size: 0.9rem;
+        }
+
+        footer span {
+            color: var(--accent-blue);
+        }
+
+        .glitch-hover:hover {
+            animation: glitch 0.3s cubic-bezier(.25, .46, .45, .94) both infinite;
+            color: var(--accent-green);
+        }
+
+        @keyframes glitch {
+            0% { transform: translate(0) }
+            20% { transform: translate(-2px, 2px) }
+            40% { transform: translate(-2px, -2px) }
+            60% { transform: translate(2px, 2px) }
+            80% { transform: translate(2px, -2px) }
+            100% { transform: translate(0) }
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <svg viewBox="0 0 16 16" version="1.1" aria-hidden="true">
+                <path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
+            </svg>
+            <span>Portfolio</span>
+        </div>
+        <div class="header-status">
+            Випускна робота
+        </div>
+    </header>
+
+    <div class="container">
+        <aside class="profile-card">
+            <div class="avatar-container">
+                <img src="https://i.ibb.co/pr26J164/resized-image.jpg" alt="Фото Родіона" id="profile-pic">
+            </div>
+            
+            <h1 class="profile-name glitch-hover">Родіон</h1>
+            <p class="profile-username">@rodion_dev</p>
+            
+            <div class="profile-bio">
+                17 років. JS ентузіаст. Створюю веб-інтерфейси та інтерактивні анімації. 
+                <br> <br>
+                🎓 11 клас
+            </div>
+
+            <div class="profile-stats">
+                <span>👥 <b>11</b> followers</span>
+                <span>★ <b>24</b> stars</span>
+            </div>
+
+            <a href="mailto:email@example.com" class="btn-contact">Зв'язатися зі мною</a>
+        </aside>
+
+        <main>
+            <div class="readme-box">
+                <div class="readme-header">
+                    rodion / README.md
+                </div>
+                <h2>👋 Привіт, я Родіон!</h2>
+                <p style="margin-top: 15px; color: #c9d1d9;">
+                    Цей сайт — моя цифрова лабораторія. Тут я збираю свої проєкти з JavaScript, експерименти з CSS та інші круті штуки.
+                    <br><br>
+                    Моя мета — створювати чистий, функціональний код, який оживає на екрані. Гортайте нижче, щоб побачити мої репозиторії! 👇
+                </p>
+            </div>
+
+            <div class="content-section">
+                <h2>Закріплені репозиторії</h2>
+                <div class="projects-grid">
+
+                    <a href="colors.html" target="_blank" class="project-card">
+                        <div class="card-top">
+                            <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="repo-icon"><path fill-rule="evenodd" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"></path></svg>
+                            <span class="card-title">Кольори</span>
+                        </div>
+                        <p class="card-desc">Генератор кольорових палітр.</p>
+                        <div class="card-meta">
+                            <span><span class="language-dot html"></span> HTML</span>
+                        </div>
+                    </a>
+
+                    <a href="emoji.html" target="_blank" class="project-card">
+                        <div class="card-top">
+                            <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="repo-icon"><path fill-rule="evenodd" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"></path></svg>
+                            <span class="card-title">Пірамідка-Емоджі</span>
+                        </div>
+                        <p class="card-desc">Весела анімація з емодзі.</p>
+                        <div class="card-meta">
+                            <span><span class="language-dot"></span> JS</span>
+                        </div>
+                    </a>
+
+                    <a href="Котик.html" target="_blank" class="project-card">
+                        <div class="card-top">
+                            <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="repo-icon"><path fill-rule="evenodd" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"></path></svg>
+                            <span class="card-title">Зайчик</span>
+                        </div>
+                        <p class="card-desc">Інтерактивний персонаж.</p>
+                        <div class="card-meta">
+                            <span><span class="language-dot css"></span> CSS</span>
+                        </div>
+                    </a>
+
+                    <a href="LearningAxis2.html" target="_blank" class="project-card">
+                        <div class="card-top">
+                             <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="repo-icon"><path fill-rule="evenodd" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"></path></svg>
+                            <span class="card-title">Завантаження</span>
+                        </div>
+                        <p class="card-desc">Анімований лоадер.</p>
+                        <div class="card-meta">
+                            <span><span class="language-dot css"></span> CSS</span>
+                        </div>
+                    </a>
+
+                    <a href="LearninAlex.html" target="_blank" class="project-card">
+                        <div class="card-top">
+                             <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="repo-icon"><path fill-rule="evenodd" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"></path></svg>
+                            <span class="card-title">Анімація</span>
+                        </div>
+                        <p class="card-desc">Тестова анімація об'єктів.</p>
+                        <div class="card-meta">
+                            <span><span class="language-dot css"></span> CSS</span>
+                        </div>
+                    </a>
+                    
+                    <a href="Шахівниця222.html" target="_blank" class="project-card">
+                        <div class="card-top">
+                            <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="repo-icon"><path fill-rule="evenodd" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"></path></svg>
+                            <span class="card-title">Шахівниця</span>
+                        </div>
+                        <p class="card-desc">Генерація дошки JS.</p>
+                        <div class="card-meta">
+                            <span><span class="language-dot"></span> JS</span>
+                        </div>
+                    </a>
+
+                    <a href="Трикутники.html" target="_blank" class="project-card">
+                        <div class="card-top">
+                            <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="repo-icon"><path fill-rule="evenodd" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"></path></svg>
+                            <span class="card-title">Трикутники</span>
+                        </div>
+                        <p class="card-desc">Геометричні фігури.</p>
+                        <div class="card-meta">
+                            <span><span class="language-dot"></span> JS</span>
+                        </div>
+                    </a>
+
+                     <a href="js81.html" target="_blank" class="project-card">
+                        <div class="card-top">
+                            <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="repo-icon"><path fill-rule="evenodd" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"></path></svg>
+                            <span class="card-title">Кола</span>
+                        </div>
+                        <p class="card-desc">Робота з canvas.</p>
+                        <div class="card-meta">
+                            <span><span class="language-dot"></span> JS</span>
+                        </div>
+                    </a>
+
+                    <a href="Потяг.html" target="_blank" class="project-card">
+                        <div class="card-top">
+                            <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="repo-icon"><path fill-rule="evenodd" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"></path></svg>
+                            <span class="card-title">Потяг</span>
+                        </div>
+                        <p class="card-desc">CSS Анімація руху.</p>
+                        <div class="card-meta">
+                            <span><span class="language-dot css"></span> CSS</span>
+                        </div>
+                    </a>
+
+                     <a href="Веселка.html" target="_blank" class="project-card">
+                        <div class="card-top">
+                            <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="repo-icon"><path fill-rule="evenodd" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"></path></svg>
+                            <span class="card-title">Веселка</span>
+                        </div>
+                        <p class="card-desc">Кольорові переходи.</p>
+                        <div class="card-meta">
+                            <span><span class="language-dot css"></span> CSS</span>
+                        </div>
+                    </a>
+
+                    <a href="js4.html" target="_blank" class="project-card">
+                        <div class="card-top">
+                            <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="repo-icon"><path fill-rule="evenodd" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"></path></svg>
+                            <span class="card-title">Квадрати</span>
+                        </div>
+                        <p class="card-desc">Вправи з геометрією.</p>
+                        <div class="card-meta">
+                            <span><span class="language-dot"></span> JS</span>
+                        </div>
+                    </a>
+
+                    <a href="Анімація1.html" target="_blank" class="project-card">
+                        <div class="card-top">
+                            <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="repo-icon"><path fill-rule="evenodd" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"></path></svg>
+                            <span class="card-title">Анімація Слова</span>
+                        </div>
+                        <p class="card-desc">Друкарський ефект.</p>
+                        <div class="card-meta">
+                            <span><span class="language-dot css"></span> CSS</span>
+                        </div>
+                    </a>
+
+                    <a href="Цифри.html" target="_blank" class="project-card">
+                        <div class="card-top">
+                            <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="repo-icon"><path fill-rule="evenodd" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"></path></svg>
+                            <span class="card-title">Числа</span>
+                        </div>
+                        <p class="card-desc">Робота з масивами.</p>
+                        <div class="card-meta">
+                            <span><span class="language-dot"></span> JS</span>
+                        </div>
+                    </a>
+
+                    <a href="29.11.2025.html" target="_blank" class="project-card">
+                        <div class="card-top">
+                            <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="repo-icon"><path fill-rule="evenodd" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"></path></svg>
+                            <span class="card-title">Прямокутник</span>
+                        </div>
+                        <p class="card-desc">Геометричні обчислення.</p>
+                        <div class="card-meta">
+                            <span><span class="language-dot"></span> JS</span>
+                        </div>
+                    </a>
+
+                    <a href="Фібаначі1.html" target="_blank" class="project-card">
+                        <div class="card-top">
+                            <svg aria-hidden="true" height="16" viewBox="0 0 16 16" version="1.1" width="16" class="repo-icon"><path fill-rule="evenodd" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"></path></svg>
+                            <span class="card-title">Фібоначчі</span>
+                        </div>
+                        <p class="card-desc">Візуалізація послідовності.</p>
+                        <div class="card-meta">
+                            <span><span class="language-dot"></span> JS</span>
+                        </div>
+                    </a>
+
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <p>2025 © <span style="color: var(--text-header);">Родіон</span>. Зроблено з кодом та душею.</p>
+    </footer>
+
+    <script>
+        document.querySelectorAll('.project-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.background = `radial-gradient(circle at ${x}px ${y}px, #21262d, #161b22)`;
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.background = '#161b22';
+            });
+        });
+    </script>
+</body>
+</html>

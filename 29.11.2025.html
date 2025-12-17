@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Патріотичний Текст</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&display=swap" rel="stylesheet">
+    
+    <style>
+        html, body { 
+            height: 100%; 
+        }
+
+        body { 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            background-color: #003366; 
+            margin: 0;
+        }
+
+        .newspaper { 
+            padding: 1.0rem; 
+            text-transform: uppercase; 
+            text-align: center; 
+            background-color: #FFD700; 
+            color: #005BBB; 
+            font-size: 100px; 
+            font-family: 'Montserrat', sans-serif; 
+            font-weight: 800;
+            border-radius: 15px;
+            border: 8px solid #005BBB; 
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            cursor: pointer;
+            line-height: 1.1;
+        }    
+    </style>
+</head>
+<body>
+    <div class="newspaper">
+        Україна <br> Єдина Країна!
+    </div>   
+
+    <script>
+        const newspaperSpinning = [
+            { transform: "rotate(0deg) scale(1)" },  
+            { transform: "rotate(180deg) scale(0.8)" }, 
+            { transform: "rotate(360deg) scale(1)" }, 
+        ];
+
+        const newspaperTiming = {
+            duration: 3000, 
+            // ЗМІНА ТУТ: Встановлюємо 4 ітерації
+            iterations: 4, 
+            easing: 'ease-in-out' 
+        };
+
+        const newspaper = document.querySelector(".newspaper");
+
+        // Запускаємо анімацію
+        newspaper.animate(newspaperSpinning, newspaperTiming);
+    </script> 
+</body>
+</html>

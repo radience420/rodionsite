@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <canvas id="canvas" style="border: dashed lime 10px; border-radius: 20px;" width="630" height="630"></canvas>
+
+    <script>
+        let c = document.getElementById("canvas");
+        let cxt = c.getContext("2d");
+
+        let x = 15;
+        cxt.fillStyle = "#ff0000";
+        cxt.globalAlpha = 0.01;
+
+        const number = prompt("Скільки хочеш квадратів?", 100);
+        let counter = 0; 
+
+        function drawSquare() {
+            if (counter >= number) {
+                clearInterval(timerID); 
+                return;
+            }
+
+            cxt.fillRect(x, x, 100, 100);
+            cxt.lineWidth = 3;
+            cxt.strokeStyle = "brown";
+            cxt.strokeRect(x, x, 100, 100);
+
+            x += 5;
+            cxt.globalAlpha += 0.005;
+
+            counter++;
+        }
+
+        
+        let timerID = setInterval(drawSquare, 100);
+    </script>
+</body>
+</html>

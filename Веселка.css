@@ -1,0 +1,14 @@
+body {
+    margin: 0;
+    background: #211e1a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+}
+
+svg {
+    width: 80%;
+    max-height: 80%;
+    filter: saturate(1);
+}

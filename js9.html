@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infinite Sequential Canvas Squares</title>
+    <style>
+        body { 
+            margin: 0; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            min-height: 100vh; 
+            background: #f0f0f0; 
+        }
+    </style>
+</head>
+<body>
+<canvas id="myCanvas" width="1000" height="800" style="border:1px solid #d3d3d3; background-color: #f8f8f8;"></canvas>
+<script>
+    let canvas = document.getElementById("myCanvas");
+    let ctx = canvas.getContext("2d");
+    
+    // Функція для генерації випадкового кольору RGB
+    function randomRGB(){
+        let r = Math.floor(Math.random()*256);
+        let g = Math.floor(Math.random()*256);
+        let b = Math.floor(Math.random()*256);
+        return `rgb(${r},${g},${b})`;
+    }
+
+    // Функція для малювання одного випадкового квадрата
+    function drawSquare(){
+        // Випадковий розмір сторони квадрата (20px - 170px)
+        let size = 20 + Math.random() * 150; 
+
+        // Випадкова позиція верхнього лівого кута, що враховує новий розмір полотна
+        let x = Math.random() * (canvas.width - size);
+        let y = Math.random() * (canvas.height - size);
+
+        // 1. Заповнення квадрата (Fill)
+        ctx.fillStyle = randomRGB();
+        ctx.fillRect(x, y, size, size);
+
+        // 2. Обведення квадрата (Stroke)
+        ctx.strokeStyle = randomRGB();
+        ctx.lineWidth = 10;
+        ctx.strokeRect(x, y, size, size);
+    }
+
+    // Час затримки між появою кожного квадрата (0.5 секунди)
+    const DELAY_MS = 500; 
+    
+    // Використовуємо setInterval для безкінечного виклику функції
+    setInterval(drawSquare, DELAY_MS);
+
+</script>
+</body>
+</html>

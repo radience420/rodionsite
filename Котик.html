@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Милий зайчик 🐰</title>
+  <style>
+    body {
+      margin: 0;
+      background: linear-gradient(to top, #A3E4D7, #D6EAF8);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    canvas {
+      background-color: #fff;
+      border-radius: 15px;
+      box-shadow: 0 0 25px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="bunnyCanvas" width="700" height="700"></canvas>
+
+  <script>
+    const ctx = document.getElementById("bunnyCanvas").getContext("2d");
+
+    // --- Тіло ---
+    ctx.fillStyle = "#E5E8E8";
+    ctx.beginPath();
+    ctx.ellipse(350, 450, 100, 130, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = "#AAB7B8";
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    // --- Голова ---
+    ctx.beginPath();
+    ctx.arc(350, 300, 90, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // --- Вушка ---
+    ctx.fillStyle = "#E5E8E8";
+    // Ліве
+    ctx.beginPath();
+    ctx.ellipse(300, 170, 25, 80, Math.PI / 10, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    // Праве
+    ctx.beginPath();
+    ctx.ellipse(400, 170, 25, 80, -Math.PI / 10, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // --- Внутрішні частини вух ---
+    ctx.fillStyle = "#F5B7B1";
+    ctx.beginPath();
+    ctx.ellipse(300, 170, 12, 60, Math.PI / 10, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(400, 170, 12, 60, -Math.PI / 10, 0, Math.PI * 2);
+    ctx.fill();
+
+    // --- Очі ---
+    ctx.fillStyle = "#2C3E50";
+    ctx.beginPath();
+    ctx.arc(320, 300, 10, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(380, 300, 10, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Блиск у очах
+    ctx.fillStyle = "white";
+    ctx.beginPath();
+    ctx.arc(316, 297, 3, 0, Math.PI * 2);
+    ctx.arc(376, 297, 3, 0, Math.PI * 2);
+    ctx.fill();
+
+    // --- Ніс ---
+    ctx.fillStyle = "#EC7063";
+    ctx.beginPath();
+    ctx.moveTo(345, 320);
+    ctx.lineTo(355, 320);
+    ctx.lineTo(350, 330);
+    ctx.closePath();
+    ctx.fill();
+
+    // --- Рот ---
+    ctx.strokeStyle = "#5D6D7E";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(350, 330);
+    ctx.lineTo(350, 340);
+    ctx.moveTo(350, 340);
+    ctx.quadraticCurveTo(340, 350, 330, 345);
+    ctx.moveTo(350, 340);
+    ctx.quadraticCurveTo(360, 350, 370, 345);
+    ctx.stroke();
+
+    // --- Щічки ---
+    ctx.fillStyle = "rgba(255,182,193,0.5)";
+    ctx.beginPath();
+    ctx.arc(310, 320, 12, 0, Math.PI * 2);
+    ctx.arc(390, 320, 12, 0, Math.PI * 2);
+    ctx.fill();
+
+    // --- Передні лапки ---
+    ctx.fillStyle = "#E5E8E8";
+    ctx.beginPath();
+    ctx.ellipse(320, 480, 25, 40, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.ellipse(380, 480, 25, 40, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // --- Задні лапки ---
+    ctx.beginPath();
+    ctx.ellipse(300, 580, 30, 45, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.ellipse(400, 580, 30, 45, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // --- Трава ---
+    ctx.fillStyle = "#58D68D";
+    ctx.fillRect(0, 620, 700, 80);
+
+  </script>
+
+</body>
+</html>
+
+
+

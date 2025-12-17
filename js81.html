@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canvas Circles</title>
+</head>
+<body>
+<canvas id="myCanvas" width="700" height="700" style="border:1px solid #d3d3d3;">
+Your browser does not support the HTML5 canvas tag.</canvas>
+
+<script>
+let canvas = document.getElementById("myCanvas");
+let ctx = canvas.getContext("2d");
+
+function randomRGB(){
+    let r = Math.floor(Math.random()*256);
+    let g = Math.floor(Math.random()*256);
+    let b = Math.floor(Math.random()*256);
+    return `rgb(${r},${g},${b})`;
+}
+
+function drawCircle(){
+    let radius = 10+Math.random() * 75;
+
+
+    let x = Math.random() * (canvas.width  - radius * 2) + radius;
+    let y = Math.random() * (canvas.height - radius * 2) + radius;
+
+    ctx.beginPath();
+    ctx.arc(x, y, radius, 0, 2*Math.PI);
+
+ 
+    ctx.fillStyle = randomRGB();
+    ctx.fill();
+
+   
+    ctx.strokeStyle = randomRGB();
+    ctx.lineWidth = 10;
+    ctx.stroke();
+}
+
+
+setInterval(drawCircle, 500);
+</script>
+</body>
+</html>

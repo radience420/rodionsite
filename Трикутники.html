@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Випадкові трикутники</title>
+</head>
+<body style="background-color: #222;">
+
+  <canvas id="myCanvas" width="800" height="800" style="border: dashed 5px gold; display: block; margin: 20px auto;"></canvas>
+
+  <script>
+    let canvas = document.getElementById("myCanvas");
+    let cxt = canvas.getContext("2d");
+
+   
+    let count = parseInt(prompt("Скільки трикутників намалювати?"), 10);
+
+    if (isNaN(count) || count <= 0) {
+      alert("Будь ласка, введи додатне число!");
+    } else {
+      drawTriangles(count);
+    }
+
+    function randomColor() {
+      return `hsl(${Math.random() * 360}, 80%, 60%)`;
+    }
+
+    function drawTriangles(n) {
+      for (let i = 0; i < n; i++) {
+        
+        let margin = 20;
+        let x1 = margin + Math.random() * (canvas.width - 2 * margin);
+        let y1 = margin + Math.random() * (canvas.height - 2 * margin);
+        let x2 = margin + Math.random() * (canvas.width - 2 * margin);
+        let y2 = margin + Math.random() * (canvas.height - 2 * margin);
+        let x3 = margin + Math.random() * (canvas.width - 2 * margin);
+        let y3 = margin + Math.random() * (canvas.height - 2 * margin);
+
+        cxt.beginPath();
+        cxt.moveTo(x1, y1);
+        cxt.lineTo(x2, y2);
+        cxt.lineTo(x3, y3);
+        cxt.closePath();
+
+        cxt.fillStyle = randomColor();
+        cxt.strokeStyle = "white";
+        cxt.lineWidth = 2;
+
+        cxt.fill();
+        cxt.stroke();
+      }
+    }
+  </script>
+</body>
+</html>
+
+
+   

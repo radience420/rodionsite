@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emoji</title>
+    <style>
+        body {
+            font-size: 50px;
+            text-align: center;
+        }
+        p {
+            background-color: blue;
+            color: yellow;
+            font-size: 50px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <p>Emoji</p>
+    <div id="emojiContainer"></div>
+
+    <script>
+        function getRandomEmoji() {
+            return 128000 + Math.floor(Math.random() * (129000 - 128000));
+        }
+
+        // Запит на введення кількості рядків
+        let numRows = prompt("Введіть кількість рядків:", "10");
+
+        // Перевірка на валідність введеного числа
+        if (numRows === null || isNaN(numRows) || numRows <= 0) {
+            alert("Будь ласка, введіть коректне число для кількості рядків!");
+        } else {
+            // Запит на введення кольору фону
+            let bgColor = prompt("Введіть колір фону (наприклад, 'aqua', '#FF5733', 'rgb(0, 255, 255)'):", "aqua");
+
+            // Зміна фону на введений колір
+            document.body.style.backgroundColor = bgColor;
+
+            let container = document.getElementById('emojiContainer');
+            container.innerHTML = ''; // Очищаємо контейнер перед створенням нових рядків
+
+            // Генерація емодзі
+            for (let row = 1; row <= numRows; row++) {   // Кількість рядків визначена користувачем
+                let line = '';
+                for (let col = 0; col < row; col++) {
+                    let emojiCode = getRandomEmoji();  // Випадковий код емодзі
+                    line += `&#${emojiCode};`;  // Додаємо емодзі до рядка
+                }
+                container.innerHTML += line + "<br>";  // Виводимо рядок в контейнер
+            }
+        }
+    </script>
+</body>
+</html>
